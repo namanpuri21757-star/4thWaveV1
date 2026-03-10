@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Spectral", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  
+  --color-void: #080809;
+  --color-surface: #101014;
+  --color-surface-raised: #18181f;
+  --color-border: #252530;
+  --color-gold: #c8a96e;
+  --color-gold-dim: #7a6540;
+  --color-text-primary: #e8e4dc;
+  --color-text-secondary: #6b6b7a;
+  --color-green-accent: #4caf82;
+  --color-amber-accent: #d4863a;
+  --color-red-accent: #c0392b;
+  --color-blue-accent: #4a7fa5;
+}
+
+@layer base {
+  body {
+    @apply bg-void text-text-primary font-serif selection:bg-gold/30 selection:text-gold;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  .mono {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-void font-mono px-8 py-4 uppercase tracking-widest text-sm font-semibold transition-all duration-300 hover:bg-gold-dim active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-surface border border-border p-6 rounded-none;
+  }
+
+  .metric-tile {
+    @apply bg-surface border border-border p-4 flex flex-col gap-1;
+  }
+
+  .slider-track {
+    @apply h-2 w-full rounded-none cursor-pointer appearance-none bg-border;
+  }
+
+  /* Custom Slider Styling */
+  input[type="range"] {
+    -webkit-appearance: none;
+    @apply bg-transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    @apply h-2 w-full rounded-none cursor-pointer;
+    background: linear-gradient(to right, var(--color-green-accent) 0%, var(--color-green-accent) 30%, var(--color-amber-accent) 30%, var(--color-amber-accent) 65%, var(--color-red-accent) 65%, var(--color-red-accent) 100%);
+    opacity: 0.8;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    @apply h-5 w-5 rounded-full bg-gold border-none cursor-pointer -mt-1.5 shadow-lg transition-transform duration-150 hover:scale-125;
+  }
+
+  input[type="range"]::-moz-range-track {
+    @apply h-2 w-full rounded-none cursor-pointer;
+    background: linear-gradient(to right, var(--color-green-accent) 0%, var(--color-green-accent) 30%, var(--color-amber-accent) 30%, var(--color-amber-accent) 65%, var(--color-red-accent) 65%, var(--color-red-accent) 100%);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    @apply h-5 w-5 rounded-full bg-gold border-none cursor-pointer shadow-lg transition-transform duration-150 hover:scale-125;
+  }
+}
+
+.progress-bar {
+  @apply fixed top-0 left-0 h-1 bg-gold z-50 transition-all duration-700 ease-in-out;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
